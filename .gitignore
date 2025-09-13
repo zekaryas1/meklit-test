@@ -43,7 +43,6 @@ Thumbs.db
 .npm/
 
 # Optional coverage reports
-coverage/
 *.lcov
 
 # Optional temporary files
