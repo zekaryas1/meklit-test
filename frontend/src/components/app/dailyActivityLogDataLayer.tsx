@@ -6,13 +6,17 @@ import { Button } from "@/components/ui/button";
 import { ColumnDef } from "@tanstack/react-table";
 import { ActivityModel } from "@/models/ActivityModel";
 import { BedIcon, ScanFaceIcon, UtensilsIcon } from "lucide-react";
+import { ChartPie } from "@/components/app/pieChart";
+import { GroupedDailyActivityAnalytics } from "@/models/CommonModel";
 
 export default function DailyActivityLogDataLayer({
   initialData,
   totalDataCount,
+  analyticsData,
 }: {
   initialData: ActivityModel[];
   totalDataCount: number;
+  analyticsData: GroupedDailyActivityAnalytics;
 }) {
   const [filter, setFilter] = useState<Record<string, string>>({});
   const columns: ColumnDef<ActivityModel>[] = [
@@ -67,7 +71,24 @@ export default function DailyActivityLogDataLayer({
   ];
 
   return (
-    <div className={"space-y-2.5"}>
+    <div className={"space-y-6"}>
+      <div className="flex gap-5 flex-wrap justify-center lg:justify-start">
+        <ChartPie
+          title={"Meal Analysis"}
+          subTitle={"Report - September 2025"}
+          recordData={analyticsData["meal"]}
+        />
+        <ChartPie
+          title={"Nap Analysis"}
+          subTitle={"Report - September 2025"}
+          recordData={analyticsData["nap"]}
+        />
+        <ChartPie
+          title={"Mood Analysis"}
+          subTitle={"Report - September 2025"}
+          recordData={analyticsData["mood"]}
+        />
+      </div>
       <DataTable<ActivityModel, ActivityModel>
         columns={columns}
         data={initialData}
