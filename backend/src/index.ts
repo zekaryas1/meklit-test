@@ -10,9 +10,13 @@ import cors from "cors"
 
 const app = express();
 const port = process.env.PORT || 3000;
+const frontendUrl = process.env.CORS_FRONTEND_URL
 
 app.use(express.json());
-app.use(cors())
+app.use(cors({
+    origin: frontendUrl,
+    optionsSuccessStatus: 200,
+}))
 
 // Routes
 app.use("/dailyLogs", dailyLogRoutes);
