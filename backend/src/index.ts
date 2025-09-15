@@ -6,11 +6,13 @@ import mongoose from "mongoose";
 import dailyLogRoutes from "./routes/dailyLog.routes";
 import healthLogRoutes from "./routes/healthLog.routes";
 import metaRoute from "./routes/meta.route";
+import cors from "cors"
 
 const app = express();
 const port = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use(cors())
 
 // Routes
 app.use("/dailyLogs", dailyLogRoutes);
