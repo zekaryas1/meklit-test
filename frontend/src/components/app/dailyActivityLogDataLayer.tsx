@@ -5,6 +5,7 @@ import { DataTable } from "@/components/ui/dataTable";
 import { Button } from "@/components/ui/button";
 import { ColumnDef } from "@tanstack/react-table";
 import { ActivityModel } from "@/models/ActivityModel";
+import { BedIcon, ScanFaceIcon, UtensilsIcon } from "lucide-react";
 
 export default function DailyActivityLogDataLayer({
   initialData,
@@ -17,19 +18,19 @@ export default function DailyActivityLogDataLayer({
   const columns: ColumnDef<ActivityModel>[] = [
     {
       accessorKey: "centerId.name",
-      header: "center",
+      header: "Center",
     },
     {
       accessorKey: "classId.name",
-      header: "class",
+      header: "Class",
     },
     {
       accessorKey: "childId.name",
-      header: "child",
+      header: "Child",
     },
     {
       accessorKey: "dailyLogTypes",
-      header: "activities",
+      header: "Activities",
       cell: ({ row }) => {
         const { dailyLogTypes } = row.original;
         return (
@@ -37,7 +38,16 @@ export default function DailyActivityLogDataLayer({
             {dailyLogTypes.map((r) => {
               return (
                 <Button size={"sm"} key={r._id} variant={"outline"}>
-                  {r.type}
+                  {r.type == "Nap" ? (
+                    <BedIcon />
+                  ) : r.type == "Meal" ? (
+                    <UtensilsIcon />
+                  ) : r.type == "Mood" ? (
+                    <ScanFaceIcon />
+                  ) : (
+                    ""
+                  )}
+                  {r.value}
                 </Button>
               );
             })}
@@ -47,7 +57,7 @@ export default function DailyActivityLogDataLayer({
     },
     {
       accessorKey: "timestamp",
-      header: "time",
+      header: "Time",
       cell: ({ row }) => {
         const { timestamp } = row.original;
         const formatedDate = new Date(timestamp);

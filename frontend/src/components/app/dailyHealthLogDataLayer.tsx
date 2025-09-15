@@ -17,19 +17,19 @@ export default function DailyHealthLogDataLayer({
   const columns: ColumnDef<HealthModel>[] = [
     {
       accessorKey: "centerId.name",
-      header: "center",
+      header: "Center",
     },
     {
       accessorKey: "classId.name",
-      header: "class",
+      header: "Class",
     },
     {
       accessorKey: "childId.name",
-      header: "child",
+      header: "Child",
     },
     {
       accessorKey: "incidentTypeIds",
-      header: "incidents",
+      header: "Incidents",
       cell: ({ row }) => {
         const { incidentTypeIds } = row.original;
         return (
@@ -47,7 +47,7 @@ export default function DailyHealthLogDataLayer({
     },
     {
       accessorKey: "actionTakenTypeIds",
-      header: "action taken",
+      header: "Action taken",
       cell: ({ row }) => {
         const { actionTakenTypeIds } = row.original;
         return (
@@ -65,7 +65,7 @@ export default function DailyHealthLogDataLayer({
     },
     {
       accessorKey: "timestamp",
-      header: "time",
+      header: "Time",
       cell: ({ row }) => {
         const { timestamp } = row.original;
         const formatedDate = new Date(timestamp);
